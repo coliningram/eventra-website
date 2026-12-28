@@ -798,6 +798,13 @@
       height: 100%;
     }
 
+    /* A single bottom-row card spans the full row on desktop */
+    @media (min-width: 1025px) {
+      .events-grid .event-card:nth-child(3):last-child {
+        grid-column: 1 / -1;
+      }
+    }
+
     /* ───────────────────────────────────────────────
        SECTION 4 — ABOUT SNIPPET
     ─────────────────────────────────────────────── */
@@ -1372,8 +1379,7 @@ window.evgEventId = function(p){return p+'_'+Date.now()+'_'+Math.random().toStri
         { text: "Nations Championship Finals Weekend · Allianz Stadium, Twickenham · 26 to 30 November 2026", date: "2026-11-30" },
         { text: "England vs South Africa · Newlands · January 2027", date: "2027-01-31" },
         { text: "Monte Carlo Masters 2027 · Monte Carlo Country Club · April 2027", date: "2027-04-30" },
-        { text: "Mutua Madrid Open 2027 · Estadio Manolo Santana · April-May 2027", date: "2027-05-31" },
-        { text: "Australia 2027 · Rugby’s Biggest Stage · Register Your Interest Now", date: null }
+        { text: "Mutua Madrid Open 2027 · Estadio Manolo Santana · April-May 2027", date: "2027-05-31" }
       ];
       var track = document.getElementById("event-ticker-track");
       if (!track) return;
@@ -1476,7 +1482,7 @@ window.evgEventId = function(p){return p+'_'+Date.now()+'_'+Math.random().toStri
       <header class="section-header">
         <p class="eyebrow">Featured Experiences</p>
         <h2 class="section-title">The moments worth planning around.</h2>
-        <p class="section-sub">Four experiences.</p>
+        <p class="section-sub">Three experiences.</p>
       </header>
 
       <div class="events-grid">
@@ -1541,26 +1547,6 @@ window.evgEventId = function(p){return p+'_'+Date.now()+'_'+Math.random().toStri
           </div>
         </a>
 
-        <!-- Card 4 — Australia 2027 (small, horizontal) -->
-        <a href="/events/australia-2027/" class="event-card small">
-          <div class="event-card-image">
-            <img
-              src="/images/experiences/rugby/sydney-harbour-australia-2027.webp"
-              srcset="/images/experiences/rugby/sydney-harbour-australia-2027-1200.webp 1200w, /images/experiences/rugby/sydney-harbour-australia-2027.webp 1600w"
-              sizes="(max-width: 768px) calc(116.87vw - 56px), (max-width: 1024px) calc(59vw - 65px), 640px"
-              width="1600" height="1068"
-              alt="Sydney Harbour Australia — Eventra rugby hospitality packages Australia 2027"
-              loading="lazy"
-            >
-            <div class="event-date-badge">2027</div>
-          </div>
-          <div class="event-card-body">
-            <p class="event-category">Rugby · Australia</p>
-            <h3 class="event-title">Australia, 2027. The tournament that comes every four years.</h3>
-            <p class="event-teaser">Bespoke Australia 2027 packages.</p>
-            <span class="btn btn-primary btn-sm">Register Interest</span>
-          </div>
-        </a>
 
       </div>
 
@@ -1614,7 +1600,6 @@ window.evgEventId = function(p){return p+'_'+Date.now()+'_'+Math.random().toStri
               <li><a href="/experiences/rugby/">Rugby</a></li>
               <li><a href="/experiences/cricket/">Cricket</a></li>
               <li><a href="/experiences/f1/">Formula 1</a></li>
-              <li><a href="/events/australia-2027/">Australia 2027</a></li>
             </ul>
           </div>
 
