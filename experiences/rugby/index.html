@@ -270,6 +270,10 @@
     .experiences-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
     .fixtures-empty { grid-column: 1 / -1; text-align: center; }
     .fixtures-empty p { font-family: var(--font-body); font-size: 17px; color: var(--eg-mid-grey); max-width: 520px; margin: 0 auto 28px; line-height: 1.7; }
+    .fixtures-empty .record-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); text-align: left; margin: 48px 0 56px; }
+    .fixtures-empty .record-item { border-top: 1px solid var(--eg-gold); padding-top: 20px; }
+    .fixtures-empty .record-label { font-weight: 500; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--eg-gold); max-width: none; margin: 0 0 12px; }
+    .fixtures-empty .record-text { font-size: 15px; max-width: none; margin: 0; }
     .event-card { background: var(--eg-white); overflow: hidden; transition: box-shadow 0.3s ease; cursor: pointer; display: block; }
     .event-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.12); }
     .event-card-image { position: relative; overflow: hidden; aspect-ratio: 16/9; }
@@ -391,6 +395,7 @@
     /* RESPONSIVE */
     @media (max-width: 1024px) {
       .experiences-grid { grid-template-columns: repeat(2, 1fr); }
+      .fixtures-empty .record-grid { grid-template-columns: repeat(2, 1fr); }
       .hero-headline { font-size: 52px; }
       .hero-content { padding: 0 40px; padding-top: 100px; }
     }
@@ -403,6 +408,7 @@
       .hero-subhead { font-size: 15px; }
       .container { padding: 0 24px; }
       .experiences-grid { grid-template-columns: 1fr; }
+      .fixtures-empty .record-grid { grid-template-columns: 1fr; }
       .experiences-hub { padding: var(--section-pad-v-sm) 0; }
       .section-title { font-size: 32px; }
       .cta-band { padding: 80px 0; }
@@ -538,8 +544,8 @@ window.evgEventId = function(p){return p+'_'+Date.now()+'_'+Math.random().toStri
     <div class="container">
 
       <header class="section-header">
-        <p class="eyebrow">2026 &ndash; 2027 Season</p>
-        <!-- FIXTURES:rugby-hub-heading START --><h2 class="section-title">Rugby, by enquiry.</h2><!-- FIXTURES:rugby-hub-heading END -->
+        <!-- FIXTURES:rugby-hub-eyebrow START --><p class="eyebrow">Rugby with Eventra</p><!-- FIXTURES:rugby-hub-eyebrow END -->
+        <!-- FIXTURES:rugby-hub-heading START --><h2 class="section-title">Where rugby has taken us.</h2><!-- FIXTURES:rugby-hub-heading END -->
       </header>
 
       <div class="experiences-grid">
@@ -547,7 +553,26 @@ window.evgEventId = function(p){return p+'_'+Date.now()+'_'+Math.random().toStri
         <!-- Auto-generated from /data/fixtures.json by scripts/build-fixtures.mjs. Do not hand-edit cards between the FIXTURES markers. -->
 
         <div class="fixtures-empty">
-          <p>No rugby fixtures are listed at the moment. Tell us the match you have in mind and we will send a proposal.</p>
+          <p>Eventra has arranged rugby hospitality in South Africa and around the world. Some of what we have done so far.</p>
+          <div class="record-grid">
+            <div class="record-item">
+              <p class="record-label">Paris, 2023</p>
+              <p class="record-text">In the stands at the Stade de France for South Africa against France.</p>
+            </div>
+            <div class="record-item">
+              <p class="record-label">Dublin, November 2025</p>
+              <p class="record-text">A hosted group travelled with Springbok Frans Malherbe for Ireland against South Africa.</p>
+            </div>
+            <div class="record-item">
+              <p class="record-label">South Africa, 2026</p>
+              <p class="record-text">Suites and tickets for rugby&rsquo;s greatest rivalry, the Springboks against the All Blacks.</p>
+            </div>
+            <div class="record-item">
+              <p class="record-label">Twickenham, November 2026</p>
+              <p class="record-text">A group at Allianz Stadium for the Nations Championship Finals Weekend.</p>
+            </div>
+          </div>
+          <p>If there is a rugby match or tour you would like to be at, speak to us and we will help you arrange it.</p>
           <a href="/enquire/" class="btn btn-primary">Enquire Now</a>
         </div>
 
