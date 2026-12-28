@@ -20,7 +20,12 @@
  *    from the same selected rows so hand-written prose cannot drift out of sync
  *    with the cards when a fixture drops off.
  *  - Zero-row guard: a list that selects NO rows aborts the run before writing
- *    anything. See ZERO-ROW GUARD below for why this is a hard failure.
+ *    anything, unless the list declares an `empty` state. See ZERO-ROW GUARD
+ *    below for why an undeclared empty list is a hard failure.
+ *  - Empty state: a list with an `empty` sentence renders a short "by enquiry"
+ *    panel in place of the cards when no row is current, so a hub with nothing
+ *    dated to sell still reads as deliberate. Cards return by themselves as soon
+ *    as a current row is added to data/fixtures.json.
  *  - Played-page pass: after the lists, data/played.json applies the approved
  *    played-fixture treatment to INDIVIDUAL event pages on the date the event
  *    becomes past. Hub cards drop themselves via the date filter above, but that
@@ -98,11 +103,13 @@ function numberWord(n) {
 // rugby-hub heading: the section title states how many experiences are listed.
 // It is generated from the same selected rows as the cards, because the date
 // filter changes that count whenever a fixture drops off the page.
-// Singular matters here: the filter genuinely reaches one row (once the Nations
-// Finals date passes in Nov 2026, Australia 2027 is the only fixture left for
-// ~10 months), and "One rugby experiences." would sit on the live page for all
-// of it.
+// Singular matters here: the filter genuinely reaches one row, and "One rugby
+// experiences." would sit on the live page for as long as it does. With no
+// current row the heading introduces the empty-state panel instead of a count.
 function renderRugbyHubHeading(rows) {
+  if (rows.length === 0) {
+    return `<h2 class="section-title">Rugby, by enquiry.</h2>`;
+  }
   const noun = rows.length === 1 ? 'experience' : 'experiences';
   return `<h2 class="section-title">${numberWord(rows.length)} rugby ${noun}.</h2>`;
 }
@@ -110,8 +117,22 @@ function renderRugbyHubHeading(rows) {
 // experiences-hub sub: the section's count sentence, generated from the same rows
 // as the cards so it cannot drift when a fixture drops off.
 function renderExperiencesHubSub(rows) {
+  if (rows.length === 0) {
+    return `<p class="section-sub">Each experience is built around access that general tickets cannot provide.</p>`;
+  }
   const noun = rows.length === 1 ? 'experience' : 'experiences';
   return `<p class="section-sub">${numberWord(rows.length)} curated ${noun} across sport. Each one built around access that general tickets cannot provide.</p>`;
+}
+
+// Empty state: what a list shows when no row is current. One sentence and the
+// enquiry button, in a wrapper that spans the whole card grid.
+function renderEmptyState(list) {
+  return [
+    `${list.indent}<div class="fixtures-empty">`,
+    `${list.indent}  <p>${list.empty}</p>`,
+    `${list.indent}  <a href="/enquire/" class="btn btn-primary">Enquire Now</a>`,
+    `${list.indent}</div>`,
+  ].join('\n');
 }
 
 // ---- Registry -------------------------------------------------------------
@@ -124,6 +145,7 @@ const LISTS = [
     file: join(ROOT, 'experiences', 'rugby', 'index.html'),
     indent: '        ',
     render: renderRugbyHubCard,
+    empty: 'No rugby fixtures are listed at the moment. Tell us the match you have in mind and we will send a proposal.',
     // Marker-wired regions outside the card block that are derived from the
     // same rows. `inline: true` means the replacement sits between the markers
     // on one line, with no added newlines or indentation.
@@ -136,6 +158,7 @@ const LISTS = [
     file: join(ROOT, 'experiences', 'index.html'),
     indent: '        ',
     render: renderRugbyHubCard,
+    empty: 'No dated experiences are listed at the moment. Browse by sport below, or tell us what you have in mind.',
     extras: [
       { id: 'experiences-hub-sub', render: renderExperiencesHubSub, inline: true },
     ],
@@ -248,7 +271,7 @@ function selectRows(rows) {
 }
 
 function buildBlock(list, rows) {
-  const cards = rows.map(list.render).join('\n\n');
+  const cards = rows.length ? rows.map(list.render).join('\n\n') : renderEmptyState(list);
   const genComment =
     `${list.indent}<!-- Auto-generated from /data/fixtures.json by scripts/build-fixtures.mjs. Do not hand-edit cards between the FIXTURES markers. -->`;
   // Leading newline after START marker, generated-by note, blank line, cards,
@@ -291,8 +314,9 @@ function processList(list, data) {
   // prevent. Failing here surfaces it through the workflow's documented signal
   // (GitHub emails the repo owner on workflow failure) while the page keeps its
   // last-good content. Fix by adding the next season's fixtures to
-  // data/fixtures.json.
-  if (selected.length === 0) {
+  // data/fixtures.json. A list that declares an `empty` state is exempt: it
+  // renders that panel, which is a deliberate page and not an empty grid.
+  if (selected.length === 0 && !list.empty) {
     throw new Error(
       `List "${list.id}" selected 0 of ${rows.length} rows — every fixture is in the past ` +
         `(today is ${TODAY} UTC). Refusing to publish an empty block in ${list.file}. ` +
