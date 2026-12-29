@@ -319,6 +319,20 @@
     .price-table td { white-space: nowrap; }
     .price-table td.desc { white-space: normal; min-width: 240px; }
     .article p.table-note { font-size: 13px; line-height: 1.6; }
+    .price-table .cell-label { display: none; }
+    @media (max-width: 640px) {
+      /* Phones (EVE-962): each row becomes a stacked card with all three currencies visible. Labels are real text in the markup. */
+      .table-wrap { overflow: visible; border-top: 0; }
+      .price-table, .price-table tbody, .price-table tr, .price-table th, .price-table td { display: block; }
+      .price-table { min-width: 0; }
+      .price-table thead { display: none; }
+      .price-table tr { border-top: 2px solid var(--eg-gold); margin-bottom: 20px; }
+      .price-table tbody th { position: static; padding: 14px 0 8px; border-bottom: 1px solid rgba(0,0,0,0.08); }
+      .price-table td { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; white-space: normal; }
+      .price-table td.desc { display: block; min-width: 0; }
+      .price-table .cell-label { display: block; font-weight: 600; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--eg-gold); padding-top: 3px; }
+      .price-table td.desc .cell-label { margin-bottom: 4px; }
+    }
     .article p.small-print { font-size: 13px; line-height: 1.6; margin-top: 40px; }
     .article-cta { margin-top: 40px; }
     .steps { list-style: decimal; padding-left: 1.6em; margin-top: 40px; font-family: var(--font-display); font-size: 30px; color: var(--eg-gold); }
@@ -463,9 +477,9 @@ window.evgEventId = function(p){return p+'_'+Date.now()+'_'+Math.random().toStri
               <tr><th scope="col">Level</th><th scope="col">US dollars</th><th scope="col">Pounds</th><th scope="col">Rand</th><th scope="col">What it is</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Classic</th><td>$450 to $800</td><td>&pound;350 to &pound;625</td><td>R8,000 to R14,300</td><td class="desc">Small, well-run camps and lodges in good wildlife areas. Comfortable rooms or tents, good guiding, shared game drives.</td></tr>
-              <tr><th scope="row">Signature</th><td>$900 to $1,800</td><td>&pound;700 to &pound;1,400</td><td>R16,000 to R32,000</td><td class="desc">The well-known private reserves and concessions. Fewer guests, more space, senior guides, often a plunge pool.</td></tr>
-              <tr><th scope="row">Prestige</th><td>$2,000 to $5,000</td><td>&pound;1,570 to &pound;3,900</td><td>R35,700 to R89,000</td><td class="desc">The few camps at the top in each country. Private concessions, very few rooms, and a private vehicle often included.</td></tr>
+              <tr><th scope="row">Classic</th><td><span class="cell-label">US dollars</span> $450 to $800</td><td><span class="cell-label">Pounds</span> &pound;350 to &pound;625</td><td><span class="cell-label">Rand</span> R8,000 to R14,300</td><td class="desc"><span class="cell-label">What it is</span> Small, well-run camps and lodges in good wildlife areas. Comfortable rooms or tents, good guiding, shared game drives.</td></tr>
+              <tr><th scope="row">Signature</th><td><span class="cell-label">US dollars</span> $900 to $1,800</td><td><span class="cell-label">Pounds</span> &pound;700 to &pound;1,400</td><td><span class="cell-label">Rand</span> R16,000 to R32,000</td><td class="desc"><span class="cell-label">What it is</span> The well-known private reserves and concessions. Fewer guests, more space, senior guides, often a plunge pool.</td></tr>
+              <tr><th scope="row">Prestige</th><td><span class="cell-label">US dollars</span> $2,000 to $5,000</td><td><span class="cell-label">Pounds</span> &pound;1,570 to &pound;3,900</td><td><span class="cell-label">Rand</span> R35,700 to R89,000</td><td class="desc"><span class="cell-label">What it is</span> The few camps at the top in each country. Private concessions, very few rooms, and a private vehicle often included.</td></tr>
             </tbody>
           </table>
         </div>
@@ -479,9 +493,9 @@ window.evgEventId = function(p){return p+'_'+Date.now()+'_'+Math.random().toStri
               <tr><th scope="col">Level</th><th scope="col">US dollars</th><th scope="col">Pounds</th><th scope="col">Rand</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Classic</th><td>$5,500 to $8,000</td><td>&pound;4,300 to &pound;6,250</td><td>R98,000 to R143,000</td></tr>
-              <tr><th scope="row">Signature</th><td>$9,000 to $15,000</td><td>&pound;7,050 to &pound;11,750</td><td>R160,000 to R268,000</td></tr>
-              <tr><th scope="row">Prestige</th><td>from $16,000</td><td>from &pound;12,500</td><td>from R285,000</td></tr>
+              <tr><th scope="row">Classic</th><td><span class="cell-label">US dollars</span> $5,500 to $8,000</td><td><span class="cell-label">Pounds</span> &pound;4,300 to &pound;6,250</td><td><span class="cell-label">Rand</span> R98,000 to R143,000</td></tr>
+              <tr><th scope="row">Signature</th><td><span class="cell-label">US dollars</span> $9,000 to $15,000</td><td><span class="cell-label">Pounds</span> &pound;7,050 to &pound;11,750</td><td><span class="cell-label">Rand</span> R160,000 to R268,000</td></tr>
+              <tr><th scope="row">Prestige</th><td><span class="cell-label">US dollars</span> from $16,000</td><td><span class="cell-label">Pounds</span> from &pound;12,500</td><td><span class="cell-label">Rand</span> from R285,000</td></tr>
             </tbody>
           </table>
         </div>
@@ -507,7 +521,7 @@ window.evgEventId = function(p){return p+'_'+Date.now()+'_'+Math.random().toStri
         <p>Much of what we arrange starts with a match: a Test at Newlands, a Springbok Test, a Grand Prix. Three or four nights on safari before or after fits well, and flying from Cape Town or Johannesburg to a private reserve takes a morning. Adding three nights at Classic level costs from about $1,400 (&pound;1,100, R25,000) per person, and at Signature level from about $2,700 (&pound;2,100, R48,000).</p>
 
         <h2>How we price your trip</h2>
-        <p>We give you a written quote for the trip as a whole, with what is and is not included set out line by line.</p>
+        <p>We give you a written quote for the trip as a whole, with what is and is not included set out line by line. You pay no more than you would booking the same lodges yourself.</p>
         <p>Tell us roughly what you would like to spend. It saves time, and it lets us show you what that budget does in two or three different places.</p>
         <p>To see the steps from first message to coming home, read <a href="/bespoke/how-it-works/">how it works</a>.</p>
         <div class="article-cta">
